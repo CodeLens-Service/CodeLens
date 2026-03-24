@@ -1,0 +1,135 @@
+/* ============================================
+   CodeLogic Viewer v1.0 - Global Styles
+   Dark Navy/Charcoal Theme
+   ============================================ */
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #1c2333;
+  --bg-card: #1a2232;
+  --bg-input: #0d1117;
+  --bg-hover: #21262d;
+
+  --border-primary: #30363d;
+  --border-secondary: #21262d;
+  --border-active: #58a6ff;
+
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-tertiary: #6e7681;
+  --text-link: #58a6ff;
+
+  --accent-yellow: #e3b341;
+  --accent-neon-yellow: #f0e060;
+  --accent-green: #3fb950;
+  --accent-neon-green: #56d364;
+  --accent-blue: #58a6ff;
+  --accent-purple: #bc8cff;
+  --accent-red: #f85149;
+  --accent-orange: #d29922;
+  --accent-cyan: #39d2c0;
+
+  --node-component: #2d4a7a;
+  --node-service: #7a4a2d;
+  --node-utility: #2d7a4a;
+  --node-hook: #6b2d7a;
+  --node-state: #7a2d5a;
+  --node-router: #2d6b7a;
+  --node-modified: #8b6914;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow-green: 0 0 20px rgba(86, 211, 100, 0.15);
+  --shadow-glow-yellow: 0 0 20px rgba(227, 179, 65, 0.15);
+  --shadow-glow-blue: 0 0 20px rgba(88, 166, 255, 0.15);
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Utility classes */
+.glow-green { box-shadow: var(--shadow-glow-green); }
+.glow-yellow { box-shadow: var(--shadow-glow-yellow); }
+.glow-blue { box-shadow: var(--shadow-glow-blue); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(86, 211, 100, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(86, 211, 100, 0.6); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

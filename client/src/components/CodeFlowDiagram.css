@@ -1,0 +1,429 @@
+/* Code Flow Diagram - React Flow styling + Missile Propagation */
+
+.codeflow-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.codeflow-container {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.codeflow-container .react-flow {
+  width: 100%;
+  height: 100%;
+}
+
+.codeflow-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-tertiary);
+  gap: 8px;
+}
+
+.codeflow-empty p { font-size: 14px; }
+.codeflow-empty-hint { font-size: 12px !important; color: var(--text-tertiary); }
+
+.panel-header-badge {
+  margin-left: auto;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  background: var(--bg-primary);
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-secondary);
+}
+
+/* ============================================
+   Change Banner - top overlay
+   ============================================ */
+.change-banner {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(60, 10, 10, 0.92);
+  border: 1px solid #ff3333;
+  border-radius: var(--radius-lg);
+  padding: 8px 20px;
+  box-shadow: 0 0 30px rgba(255, 51, 51, 0.3), 0 4px 16px rgba(0,0,0,0.5);
+  animation: bannerSlideIn 0.4s ease;
+  backdrop-filter: blur(8px);
+}
+
+@keyframes bannerSlideIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.change-banner-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.missile-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, #ff3333 30%, #ff6b35 60%, transparent 70%);
+  border-radius: 50%;
+  animation: missilePulse 0.8s ease-in-out infinite;
+}
+
+@keyframes missilePulse {
+  0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 10px #ff3333; }
+  50%      { transform: scale(1.3); opacity: 0.8; box-shadow: 0 0 25px #ff3333, 0 0 50px #ff6b3555; }
+}
+
+.change-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.change-banner-file {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff6b35;
+}
+
+.change-banner-info {
+  font-size: 10px;
+  color: #ff9f9f;
+  letter-spacing: 0.3px;
+}
+
+/* ============================================
+   Custom Flow Node - base
+   ============================================ */
+.flow-node {
+  min-width: 180px;
+  max-width: 240px;
+  border: 1.5px solid;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, border-width 0.3s ease;
+}
+
+/* ─── Hit Source (changed file) ─── */
+.flow-node.hit-source {
+  animation: hitSourcePulse 1.2s ease-in-out infinite;
+}
+
+@keyframes hitSourcePulse {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba(255, 51, 51, 0.7), 0 0 60px rgba(255, 51, 51, 0.3);
+    border-color: #ff3333;
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(255, 51, 51, 0.9), 0 0 100px rgba(255, 51, 51, 0.5), 0 0 150px rgba(255, 51, 51, 0.2);
+    border-color: #ff6666;
+  }
+}
+
+/* ─── Wave hits (propagated nodes) ─── */
+.flow-node.hit-wave {
+  animation: waveHitImpact 0.5s ease forwards;
+}
+
+@keyframes waveHitImpact {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.08); }
+  60%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.flow-node.hit-wave-1 {
+  animation: waveHitImpact 0.5s ease forwards, wave1Glow 2s ease-in-out infinite 0.5s;
+}
+
+@keyframes wave1Glow {
+  0%, 100% { box-shadow: 0 0 24px rgba(255, 107, 53, 0.5), 0 0 48px rgba(255, 107, 53, 0.2); }
+  50%      { box-shadow: 0 0 36px rgba(255, 107, 53, 0.7), 0 0 72px rgba(255, 107, 53, 0.3); }
+}
+
+.flow-node.hit-wave-2 {
+  animation: waveHitImpact 0.5s ease forwards, wave2Glow 2.5s ease-in-out infinite 0.5s;
+}
+
+@keyframes wave2Glow {
+  0%, 100% { box-shadow: 0 0 18px rgba(255, 159, 28, 0.4); }
+  50%      { box-shadow: 0 0 28px rgba(255, 159, 28, 0.6), 0 0 50px rgba(255, 159, 28, 0.2); }
+}
+
+.flow-node.hit-wave-3, .flow-node.hit-wave-4 {
+  animation: waveHitImpact 0.5s ease forwards, wave3Glow 3s ease-in-out infinite 0.5s;
+}
+
+@keyframes wave3Glow {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 204, 2, 0.3); }
+  50%      { box-shadow: 0 0 20px rgba(255, 204, 2, 0.5); }
+}
+
+/* ─── Hit badges ─── */
+.flow-node-hit-badge {
+  font-size: 8px;
+  color: #fff;
+  background: #ff3333;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  animation: badgeFlash 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes badgeFlash {
+  from { opacity: 1; }
+  to   { opacity: 0.6; }
+}
+
+.flow-node-wave-badge {
+  font-size: 8px;
+  color: #fff;
+  background: #ff9f1c;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Node inner elements ─── */
+.flow-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  border-bottom: 1px solid;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+  transition: border-bottom-color 0.5s ease;
+}
+
+.flow-node-modified {
+  font-size: 8px;
+  color: var(--accent-yellow);
+  background: rgba(227, 179, 65, 0.15);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.flow-node-title {
+  padding: 6px 10px 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flow-node-meta { padding: 0 10px 4px; }
+
+.flow-node-path {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.flow-node-stats {
+  display: flex;
+  gap: 8px;
+  padding: 4px 10px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.flow-stat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.flow-stat.import { color: var(--accent-cyan); }
+.flow-stat.export { color: var(--accent-green); }
+.flow-stat.lines { color: var(--text-tertiary); margin-left: auto; }
+.flow-stat-arrow { font-size: 12px; }
+
+.flow-node-exports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px 10px 6px;
+}
+
+.export-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 1px 5px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 3px;
+  color: var(--text-secondary);
+}
+
+.export-tag.more {
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+/* ============================================
+   React Flow overrides
+   ============================================ */
+.react-flow__node {
+  cursor: grab;
+  transition: transform 0.3s ease;
+}
+
+.react-flow__node:active { cursor: grabbing; }
+
+.react-flow__handle {
+  width: 6px;
+  height: 6px;
+  background: var(--border-primary);
+  border: 1px solid var(--bg-primary);
+}
+
+/* ─── Edge missile trail glow ─── */
+.react-flow__edge-path {
+  stroke-opacity: 0.6;
+  transition: stroke 0.3s, stroke-width 0.3s;
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+}
+
+/* ─── Controls ─── */
+.flow-controls {
+  bottom: 12px !important;
+  left: 12px !important;
+}
+
+.flow-controls .react-flow__controls-button {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+}
+
+.flow-controls .react-flow__controls-button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.flow-controls .react-flow__controls-button svg { fill: currentColor; }
+
+/* ─── MiniMap ─── */
+.flow-minimap {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: var(--radius-md) !important;
+  bottom: 12px !important;
+  right: 12px !important;
+}
+
+.react-flow__background {
+  background: var(--bg-primary);
+}
+
+/* ─── Shockwave ring on source node ─── */
+.flow-node.hit-source::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(255, 51, 51, 0.6);
+  border-radius: var(--radius-md);
+  transform: translate(-50%, -50%);
+  animation: shockwave 1.5s ease-out infinite;
+  pointer-events: none;
+}
+
+.flow-node.hit-source::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 107, 53, 0.4);
+  border-radius: var(--radius-md);
+  transform: translate(-50%, -50%);
+  animation: shockwave 1.5s ease-out infinite 0.5s;
+  pointer-events: none;
+}
+
+@keyframes shockwave {
+  0% {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    border-width: 3px;
+  }
+  100% {
+    width: 200%;
+    height: 200%;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* ─── Wave impact ring ─── */
+.flow-node.hit-wave::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(255, 159, 28, 0.5);
+  border-radius: var(--radius-md);
+  transform: translate(-50%, -50%);
+  animation: impactRing 0.8s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes impactRing {
+  0% {
+    width: 80%;
+    height: 80%;
+    opacity: 1;
+    border-width: 3px;
+  }
+  100% {
+    width: 160%;
+    height: 160%;
+    opacity: 0;
+    border-width: 1px;
+  }
+}

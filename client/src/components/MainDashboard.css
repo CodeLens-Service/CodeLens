@@ -1,0 +1,76 @@
+/* MainDashboard - 3-column layout with header */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.dashboard-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.dashboard-left {
+  width: 260px;
+  min-width: 200px;
+  max-width: 400px;
+  flex-shrink: 0;
+  overflow: hidden;
+  resize: horizontal;
+}
+
+.dashboard-center {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--border-primary);
+  border-right: 1px solid var(--border-primary);
+}
+
+.dashboard-right {
+  width: 280px;
+  min-width: 220px;
+  max-width: 400px;
+  flex-shrink: 0;
+  overflow: hidden;
+  resize: horizontal;
+  direction: rtl;
+}
+
+.dashboard-right > * {
+  direction: ltr;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .dashboard-left {
+    width: 220px;
+  }
+  .dashboard-right {
+    width: 240px;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-body {
+    flex-direction: column;
+  }
+  .dashboard-left,
+  .dashboard-right {
+    width: 100%;
+    max-width: 100%;
+    height: 200px;
+    resize: vertical;
+  }
+  .dashboard-center {
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+  }
+}
